@@ -1,0 +1,57 @@
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+  "username": "django",
+  "email": "django@gmail.com",
+  "password": "django123",
+  "first_name": "dj",
+  "last_name": "ango"
+}
+
+###
+POST http://127.0.0.1:8000/electronics/
+Content-Type: application/json
+Authorization: Basic django:django123
+
+{
+  "product_id": "ELX001",
+  "product_name": "Samsung Galaxy S23",
+  "brand": "Samsung",
+  "category": "mobile",
+  "price": 74999,
+  "warranty_period": 12,
+  "stock_quantity": 25
+}
+
+###
+GET http://127.0.0.1:8000/electronics/
+Accept: application/json
+Authorization: Basic django:django123
+
+
+###
+GET http://127.0.0.1:8000/electronics/1/
+Accept: application/json
+Authorization: Basic django:django123
+
+###
+PUT http://127.0.0.1:8000/electronics/1/
+Content-Type: application/json
+Authorization: Basic django:django123
+
+{
+  "product_id": "ELX001",
+  "product_name": "Samsung Galaxy S23 Ultra",
+  "brand": "Samsung",
+  "category": "mobile",
+  "price": 89999,
+  "warranty_period": 24,
+  "stock_quantity": 15
+}
+
+###
+DELETE http://127.0.0.1:8000/electronics/2/
+Authorization: Basic django:django123
+
+
